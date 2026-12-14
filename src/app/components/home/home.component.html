@@ -1,0 +1,48 @@
+<div class="flex items-center justify-center h-screen w-screen flex-col gap-2">
+@if(is404){
+    <h1 class="text-zinc-700 font-bold uppercase">404 | Page Not Found!</h1>
+    <a routerLink="/" class="capitalize text-blue-700 hover:underline text-sm">Home</a>
+} @else if(isMaintenance){
+    <h1 class="text-zinc-700 font-bold uppercase">
+      @if(gameName && ['chain-reaction', 'connect4'].includes(gameName)){
+        Game is under development!
+      } @else {
+        Game is unavailable!
+      }
+    </h1>
+    <h1 class="text-zinc-700">
+      @if(gameName && ['chain-reaction', 'connect4'].includes(gameName)){
+        The game {{gameName}} is under development. Please come back again later
+      } @else {
+        The game you have looking for is may be under development or removed permanently.
+      }
+    </h1>
+    <a routerLink="/" class="capitalize text-blue-700 hover:underline text-sm">Home</a>
+} @else {
+    <h1 class="text-zinc-700 font-bold uppercase">Available Games</h1>
+    @for (game of games; track $index) {
+      @if(game.isActive) {
+        <a 
+          [routerLink]="game.isUnderDevelopment?'/games':game.routerLink" 
+          [queryParams]="game.isUnderDevelopment?{game:game.id, err:'maintenance'}:{}" 
+          class="capitalize text-blue-700 hover:underline text-sm"
+          [ngClass]="{'cursor-not-allowed': game.isUnderDevelopment}"
+        >
+          {{game.title}}
+          @if(game.isUnderDevelopment){
+            <span class="text-xs text-zinc-600">(under dev)</span>
+          }
+        </a>
+      }
+    }
+      <!-- @if(game.isActive && !game.isUnderDevelopment){
+        <a routerLink="/tic-tac-toe" class="capitalize text-blue-700 hover:underline text-sm">{{game.title}}</a>
+      }@else {
+        <a routerLink="/games" [queryParams]="{game:game.id, err:'maintenance'}" class="capitalize text-blue-700 hover:underline text-sm cursor-not-allowed">{{game.title}} <span class="text-xs text-zinc-600">(under dev)</span></a>
+      }
+    <hr>
+    <a routerLink="/tic-tac-toe" class="capitalize text-blue-700 hover:underline text-sm">tic-tac-toe</a>
+    <a routerLink="/games" [queryParams]="{game:'connect4', err:'maintenance'}" class="capitalize text-blue-700 hover:underline text-sm cursor-not-allowed">Connect 4 <span class="text-xs text-zinc-600">(under dev)</span></a>
+    <a routerLink="/games" [queryParams]="{game:'chain-reaction', err:'maintenance'}" class="capitalize text-blue-700 hover:underline text-sm cursor-not-allowed">chain-reaction <span class="text-xs text-zinc-600">(under dev)</span></a> -->
+}
+</div>

@@ -1,0 +1,63 @@
+
+<a routerLink="/" class="capitalize text-blue-700 hover:underline text-sm">Home</a>
+<div class="p-5 w-full sm:w-[500px] border">
+  <div class="flex justify-between w-full">
+    <p class="text-zinc-600 text-sm font-medium"
+      [ngClass]="{'!text-blue-500 !font-extrabold': currentPlayer === players[0]}"
+      >
+      {{players[0]}}
+    </p>
+    <div class=" text-green-700">
+      @if( currentPlayer === players[0]){
+        X
+      } @else if(currentPlayer === players[1]) {
+        O
+      } @else {
+        -
+      }
+    </div>
+    <p 
+      class="text-zinc-600 text-sm font-medium"
+      [ngClass]="{'!text-blue-500 !font-extrabold': currentPlayer === players[1]}"
+      >
+      {{players[1]}}
+    </p>
+  </div>
+  <div class="py-5">
+    <div class="grid grid-cols-3 w-full sm:w-[300px] mx-auto divide-x-[1px] divide-y-[1px] divide-solid divide-gray-600 border border-gray-600" >
+      @for (row of ticTacToeRowCols; let rowIndex = $index; track rowIndex) {
+        @for (col of row; let colIndex = $index; track colIndex) {
+          <div class="h-10 cursor-pointer flex justify-center items-center" (click)="toggleValue(colIndex, rowIndex)"
+          [ngClass]="{'bg-yellow-500': isCellSuccess(colIndex, rowIndex)}"
+          >
+            @if( col === players[0]){
+              X
+            } @else if(col === players[1]) {
+              O
+            } @else {
+              -
+            }
+          </div>
+        }
+      }
+    </div>
+  </div>
+  @if(winnerPlayer){
+    <div class="py-5">
+      <p class="text-green-600 font-extrabold text-center">
+        {{winnerPlayer}} WON!
+      </p>
+    </div>
+  }
+  @if(config.showResetButton){
+    <div class="py-2 text-center">
+      <button (click)="resetGame()" class="border border-gray-400 text-xs rounded-md p-1">
+        @if(winnerPlayer){
+          PLAY AGAIN
+        } @else {
+          RESET
+        }
+      </button>
+    </div>
+  }
+</div>

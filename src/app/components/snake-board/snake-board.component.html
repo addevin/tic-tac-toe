@@ -1,0 +1,31 @@
+<div class="grid grid-cols-10 gap-0 w-fit">
+  @for(row of [].constructor(10); let rowI = $index; track rowI;){
+      @for(col of [].constructor(10); let colI = $index; track colI;){
+        <div class="w-20 h-20 flex items-center justify-center border flex-col"
+        [ngClass]="{'bg-common-green-bg-color': 
+              (rowI % 2 === 0 ? 
+                  100-(colI + (rowI * 10 ))
+              : (100 - (rowI * 10 ) -9) + colI) == curr
+          }"
+        >
+          {{
+              rowI % 2 === 0 ? 
+                  100-(colI + (rowI * 10 ))
+              : (100 - (rowI * 10 ) -9) + colI
+          }}
+          <br>
+          <span class="bg-common-tertiary-bg-color whitespace-nowrap">
+              {{'r=' +rowI + ' c=' + colI}}
+          </span>
+          @if((rowI % 2 === 0 ? 
+          100-(colI + (rowI * 10 ))
+      : (100 - (rowI * 10 ) -9) + colI) == curr){
+          <span class="w-5 h-5 rounded-full bg-common-red-color"></span>
+
+      }
+          </div>
+      }
+  }
+
+  
+</div>
